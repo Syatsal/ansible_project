@@ -1,0 +1,23 @@
+- name: Install apache2
+  apt:
+    name: apache2
+    state: present
+    update_cache: yes
+  when: inventory_hostname in groups['webserver1'] or inventory_hostname in groups['webserver2']
+
+- name: Hapus apache2
+  apt:
+    name: apache2
+    state: absent
+  when: inventory_hostname in groups['webserver1']
+
+- name: Install nginx
+  apt:
+    name: nginx
+    state: present
+  when: inventory_hostname in groups['webserver1']
+
+- name: Deploy index.html pakai template
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html

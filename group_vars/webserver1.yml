@@ -1,0 +1,4 @@
+web_package: nginx
+remove_apache: true
+username: user1
+web_name: Webserver1

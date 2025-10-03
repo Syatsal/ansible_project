@@ -1,0 +1,11 @@
+- name: Setup Web Servers
+  hosts: all
+  become: yes
+  roles:
+    - web
+
+  handlers:
+    - name: Restart web server
+      service:
+        name: "{{ web_package }}"
+        state: restarted
